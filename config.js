@@ -5,16 +5,16 @@ const CONFIG = {
     keepAlive: '10m',
 
     // How many tokens the agent can use before "dying". Set to -1 to disable.
-    tokensLifespan: 100000000,
+    tokensLifespan: 10000000,
 
     // The LLM to use from Ollama
-    model: 'qwen3.8:27b',
+    model: 'qwen4:35b-a3b',
 
     // The maximum amount of input tokens to hold
-    inputTokens: 8192,
+    inputTokens: 16384,
 
     // The maximum amount of output tokens to generate
-    outputTokens: 8192,
+    outputTokens: 16384,
 
     // The average number of characters per token (do not change)
     charsPerToken: 3

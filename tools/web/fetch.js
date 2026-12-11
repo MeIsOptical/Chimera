@@ -1,4 +1,6 @@
 
+const CONFIG = require("../../config.js");
+
 
 async function safeFetch(pTargetUrl, pOptions) {
     const url = new URL(pTargetUrl);
@@ -10,17 +12,24 @@ async function safeFetch(pTargetUrl, pOptions) {
 
     const response = await fetch(url.toString(), pOptions);
 
-    // Extract headers into a flat object for serialization
     const headers = {};
     for (const [key, value] of response.headers.entries()) {
         headers[key] = value;
+    }
+
+    let text = await response.text();
+
+    const maxTokens = CONFIG.inputTokens * 0.2;
+    const maxLength = maxTokens * CONFIG.charsPerToken;
+    if (text.length > maxLength) {
+        text = text.slice(0, maxLength) + " [...]";
     }
 
     return {
         status: response.status,
         statusText: response.statusText,
         headers: headers,
-        body: await response.text()
+        body: text
     };
 }
 
